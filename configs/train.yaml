@@ -1,0 +1,58 @@
+# ============================================================
+# 烟头检测训练参数
+# 修改本文件并保存，然后重新运行：
+#   C:\Users\imlgq\.conda\envs\dl_320\python.exe D:\Deepseek_PCB\main.py train
+# 命令行参数（如 --batch 2）只临时覆盖本次运行，不会改写本文件。
+# 相对路径以 D:\Deepseek_PCB 为基准；布尔值只能写 true 或 false。
+# ============================================================
+
+# ---------- 数据与模型 ----------
+data: configs/data.yaml
+model: D:/PCB-Vision/weights/yolo26s.pt
+
+# ---------- 训练核心 ----------
+epochs: 40         # 训练轮数
+imgsz: 640               # 输入尺寸，必须是 32 的倍数
+batch: 8                 # 批大小；4GB 显存不足时改为 2
+workers: 2               # 数据加载进程数；Windows 报错可改为 0
+device: 0                # 0=第一块 GPU，cpu=CPU，null=自动选择
+optimizer: auto          # auto / SGD / AdamW 等
+lr0: null                # 初始学习率；null 表示按 optimizer=auto 自动选择
+lrf: 0.01                # 末端学习率比例
+momentum: 0.937
+weight_decay: 0.0005
+warmup_epochs: 3.0
+cos_lr: false            # true 启用余弦学习率衰减
+patience: 30             # 早停耐心轮数
+seed: 42
+deterministic: true      # 尽量保证可复现
+amp: true                # 混合精度训练
+cache: false             # true 缓存图片到内存/磁盘，可能占用数 GB
+plots: true              # 保存训练曲线、混淆矩阵等
+pretrained: true         # 使用预训练权重
+close_mosaic: 10         # 最后 N 轮关闭 Mosaic
+fraction: 1.0            # 1.0=全部训练数据；仅调试时用小数
+
+# ---------- 数据增强（一般保持默认即可） ----------
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.4
+degrees: 0.0
+translate: 0.1
+scale: 0.5
+shear: 0.0
+perspective: 0.0
+flipud: 0.0
+fliplr: 0.5
+mosaic: 1.0
+mixup: 0.0
+copy_paste: 0.0
+
+# ---------- 续训 ----------
+# 正常训练保持 null。续训时填写某次训练 weights/last.pt 的路径，例如：
+# resume: runs/train/cigarette_butt_yolo26s/weights/last.pt
+# 续训完成后把这个值改回 null，后续才会开始新的训练。
+resume: null
+
+# 输出目录和实验名仍在命令行指定（不写在本文件）：
+#   --project runs/train --name cigarette_butt_yolo26s --exist-ok

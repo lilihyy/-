@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Generated data, downloaded weights and experiment outputs
+datasets/
+weights/
+runs/
+configs/data.yaml
+
+# Web frontend / Flask backend generated files
+frontend/node_modules/
+frontend/dist/
+backend/data/
+backend/uploads/
+backend/results/
+backend/certs/

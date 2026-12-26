@@ -1,0 +1,6 @@
+# 本机 dl_320 环境已安装 Flask、flask-cors；在新环境部署 Web 后端时执行：
+#   pip install -r backend\requirements.txt
+Flask>=3.0
+flask-cors>=4.0
+# 推理还依赖项目根目录 requirements.txt 中的 ultralytics、torch、opencv-python、Pillow、numpy。
+

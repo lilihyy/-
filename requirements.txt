@@ -1,0 +1,9 @@
+# 本机 dl_320 环境已验证：Python 3.10.22 / torch 2.7.1+cu128 / ultralytics 8.4.254
+# 本项目默认直接加载 D:\PCB-Vision\ultralytics-main 的本地源码和 yolo26s.pt。
+# 在新环境中，请先安装与本机 CUDA 匹配的 PyTorch，再执行：
+#   pip install -e D:\PCB-Vision\ultralytics-main
+#   pip install -r requirements.txt
+Pillow>=9.0
+PyYAML>=6.0
+ultralytics==8.4.254
+

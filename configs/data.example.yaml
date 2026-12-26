@@ -1,0 +1,9 @@
+# 示例模板。推荐直接运行 `python main.py prepare` 自动生成 configs/data.yaml。
+# path 指向已转换数据集的根目录；train/val 写相对该目录的路径。
+path: "D:/Deepseek_PCB/datasets/cigarette_butt"
+train: images/train
+val: images/val
+nc: 1
+names:
+  0: "cig_butt"
+

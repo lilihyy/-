@@ -1,0 +1,4 @@
+# 仅 main.py export 的 ONNX 导出功能需要，按需安装。
+onnx>=1.16
+onnxruntime>=1.18
+onnxslim>=0.1.82
